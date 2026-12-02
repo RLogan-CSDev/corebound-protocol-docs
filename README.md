@@ -1,8 +1,8 @@
 <div align="center">
 
-# [Game Title]
+# Corebound Protocol
 
-**[One-line tagline describing the game]**
+**Defend the Core. Refine the Protocol. Analyze the Outcome.**
 
 ![Status](https://img.shields.io/badge/status-in%20development-orange)
 ![Platform](https://img.shields.io/badge/platform-Steam%20(PC)-blue)
@@ -38,13 +38,14 @@
 ---
 
 ## About the Game
+Corebound Protocol is a roguelite survival game where you must eliminate incoming entities, unlock powerful runic upgrades, and optimize your build across an endless sequence of increasingly difficult runs. Study your performance, refine your strategy, and discover how far your Corebound Protocol can go.
 
-[Two to four sentences describing the game: genre, premise, and what makes it interesting. Write it like the opening of a Steam store description.]
+**What sets it apart:** a player-facing observability pipeline. At each player's discretion, every run is recorded so players can chart their progression over time and compare their performance with other players.
 
-- **Genre:** Roguelite Survival Clicker
-- **Platform:** Windows (Steam), Linux
-- **Players:** Single-player
-- **Developer:** Robert Logan
+- **Genre:** Roguelite | Survival | Clicker
+- **Platform:** Steam (PC)
+- **Players:** Single-player with comparative stats
+- **Developer:** Robert Logan, solo developer
 - **Planned Release:** *TBD*
 - **Price:** *TBD*
 
@@ -52,10 +53,13 @@
 
 ## Features
 
-- **[Feature 1]:** [short description]
-- **[Feature 2]:** [short description]
-- **[Feature 3]:** [short description]
-- **[Feature 4]:** [short description]
+- **Run Progression:** 10 maps x 3 difficulties, each ending with a boss fight.
+- **Unique Entity Types:** 6 current entities with special behaviors, plus a boss with unique abilities per run.
+- **Click + Automation:** active click-killing entities with (planned) turret support
+- **Three-Resource Economy:** silver (temporary upgrades), gems (permanent meta-progression), essence (unlockables)
+- **Roguelite Progression:** each run feeds permanent growth
+- **Stats & Trends:** individual progression with most-recent run and lifetime totals
+- **Player Comparison:** observe how one player's results compare to average player-base
 
 ---
 
@@ -63,10 +67,10 @@
 
 | | |
 |---|---|
-| ![Screenshot 1](docs/media/screenshot-01.png) | ![Screenshot 2](docs/media/screenshot-02.png) |
-| ![Screenshot 3](docs/media/screenshot-03.png) | ![Screenshot 4](docs/media/screenshot-04.png) |
+| ![Initial Prototype]() | ![Screenshot 2]() |
+| ![Screenshot 3]() | ![Screenshot 4]() |
 
-**Trailer:** [link]
+**Trailer:** [link]()
 
 ---
 
@@ -74,15 +78,15 @@
 
 | Area | Status |
 |------|--------|
-| Core Mechanics | Not started / In progress / Complete |
-| Content | Not started / In progress / Complete |
-| Art | Not started / In progress / Complete |
-| Audio | Not started / In progress / Complete |
-| Steam Integration | Not started / In progress / Complete |
-| Playtesting | Not started / In progress / Complete |
+| Core Loop | In progress |
+| Maps / Waves / Entities | In progress |
+| Resource / Upgrade Systems | In progress |
+| Local Stats | Not started |
+| Telemetry & Comparison Pipeline | Not started |
+| Steam Integration | Not started |
 
-**Current Milestone:** [e.g., Vertical Slice]
-**Last Updated:** YYYY-MM-DD
+**Current Milestone:** Production Documentation & Prototyping
+**Last Updated:** 2026-12-2
 
 ---
 
@@ -92,11 +96,12 @@ All design and process documentation lives in this repository.
 
 | Document | Description |
 |----------|-------------|
-| [GDD.md](GDD.md) | Game Design Document: vision, mechanics, systems, content, and production plan |
-| [ASSET_LOG.md](ASSET_LOG.md) | Inventory of every asset with source, license, and attribution |
-| [CHANGELOG.md](CHANGELOG.md) | Version history and notable changes |
-| [TECH_DESIGN.md](TECH_DESIGN.md) | High-level technical architecture and engineering decisions *(optional)* |
-| [docs/](docs/) | Diagrams, concept art, and supporting material |
+| [Game Design Document](docs/GDD.md) | Game design: loop, systems, entities, maps, resources, scope |
+| [AssetLog](docs/AssetLog.md) | Source and license for every asset |
+| [ChangeLog](docs/ChangeLog.md) | Version history |
+| [TechnicalDesign](docs/TechnicalDesign.md) | Architecture, stack choices, and engineering decisions (ADRs) |
+| [Analytics](docs/Analytics.md) | The observability pipeline: what is tracked, how, and how it's protected |
+| [media/](media/) | Diagrams and supporting material |
 
 ---
 
@@ -104,21 +109,27 @@ All design and process documentation lives in this repository.
 
 | Category | Tools |
 |----------|-------|
-| Engine / Framework | SFML 3.1.0 |
-| Language(s) | C++17 |
-| Art | [e.g., Aseprite, Blender, Photoshop] |
-| Audio | [e.g., FL Studio, Audacity, FMOD] |
-| Version Control | Git (private source repository) |
-| Build / CI | [ ] |
-| Project Management | [e.g., Trello, Notion, GitHub Projects] |
-| Distribution | Steam (Steamworks SDK) |
+| Language / Framework | C++17 with SFML 3.1.0 |
+| Platform SDK | Steamworks SDK (C++) (proposed) |
+| Stats Backend | Elasticsearch + Kibana (planned) behind custom ingest API |
+| Art | Kenney Assets (CC0) |
+| Audio | *TBD* |
+| Version Control & CI | Git (private source repository), [CI *TBD*] |
+| Distribution | Steam (Steamworks) |
+
+---
+
+## What This Project Demonstrates
+- Native C++ development with SFML and the (proposed) Steamworks SDK
+- Shipping a complete product to a commercial storefront
+- Data-driven game design (wave and balance data in config, not code)
+- An end-to-end telemetry pipeline: collection, ingestion, storage, aggregation, and player-facing visualization
+- Privacy-conscious data handling
+- Testing, *TBD* CI, and versioned releases
 
 ---
 
 ## Development Approach
-
-*This section is a good place to show engineering skill to employers. Keep it high level since the code is private.*
-
 - **Architecture:** [e.g., component-based, ECS, state machines, data-driven design]
 - **Key Technical Challenges:** [e.g., procedural generation, AI, netcode, performance optimization]
 - **Testing Strategy:** [unit tests, playtests, automated builds]
@@ -127,7 +138,21 @@ All design and process documentation lives in this repository.
 
 ---
 
+## Roadmap
+
+- [x] Concept & pre-production documentation
+- [ ] Prototype: core playable loop
+- [ ] Vertical slice: one map, polished, local stats
+- [ ] Alpha: all systems in
+- [ ] Beta: content complete, telemetry live with consent
+- [ ] Steam page live
+- [ ] 1.0 Release
+- [ ] Post-launch updates
+
+---
+
 ## System Requirements
+*TBD. Fill in after testing.*
 
 **Minimum**
 - **OS:** [ ]
@@ -145,43 +170,28 @@ All design and process documentation lives in this repository.
 
 ---
 
-## Roadmap
-
-- [x] Concept & pre-production
-- [ ] Prototype
-- [ ] Vertical slice
-- [ ] Alpha
-- [ ] Beta
-- [ ] Steam page live
-- [ ] Release
-- [ ] Post-launch updates
-
----
-
 ## Credits & Acknowledgments
 
-- **Design & Programming:** [Your Name]
-- **Art:** [Name or "See ASSET_LOG.md"]
-- **Music & Sound:** [Name or "See ASSET_LOG.md"]
+- **Design & Programming:** Robert Logan
+- **Art:** Sprites from Kenney (CC0)
+- **Music & Sound:** *TBD*
 - **Special Thanks:** [Playtesters, friends, communities]
-
-Third-party assets, libraries, and their licenses are listed in [ASSET_LOG.md](ASSET_LOG.md).
+- **Third-Party Assets and Libraries:** see [AssetLog](docs/AssetLog.md)
 
 ---
 
 ## License & Copyright
 
-**Copyright © [Year] [Your Name / Studio]. All rights reserved.**
+**Copyright © 2026 Robert Logan. All rights reserved.**
 
 The game, its source code, and its original assets are proprietary. The documentation in this repository is provided for viewing and reference purposes only and may not be copied, redistributed, or used to create derivative works without written permission.
 
-Third-party components are used under their respective licenses as listed in [ASSET_LOG.md](ASSET_LOG.md).
+Third-party components are used under their respective licenses as listed in [AssetLog](docs/AssetLog.md).
 
 ---
 
 ## Contact
 
-- **Email:** [ ]
-- **Portfolio:** [ ]
-- **LinkedIn:** [ ]
-- **Social / Discord:** [ ]
+- **[Email](mailto:relogan02@outlook.com)**
+- **[Portfolio]()** *TBD*
+- **[LinkedIn](https://www.linkedin.com/in/logan-robert-e/)**
