@@ -24,13 +24,14 @@
 
 - [About the Game](#about-the-game)
 - [Features](#features)
-- [Screenshots & Media](#screenshots-media)
+- [Screenshots & Media](#screenshots--media)
 - [Project Status](#project-status)
 - [Documentation](#documentation)
 - [Tech Stack](#tech-stack)
+- [What This Project Demonstrates](#what-this-project-demonstrates)
 - [Development Approach](#development-approach)
-- [System Requirements](#system-requirements)
 - [Roadmap](#roadmap)
+- [System Requirements](#system-requirements)
 - [Credits & Acknowledgments](#credits-acknowledgments)
 - [License & Copyright](#license-copyright)
 - [Contact](#contact)
@@ -40,7 +41,7 @@
 ## About the Game
 Corebound Protocol is a roguelite survival game where you must eliminate incoming entities, unlock powerful runic upgrades, and optimize your build across an endless sequence of increasingly difficult runs. Study your performance, refine your strategy, and discover how far your Corebound Protocol can go.
 
-**What sets it apart:** a player-facing observability pipeline. At each player's discretion, every run is recorded so players can chart their progression over time and compare their performance with other players.
+What sets it apart: **built-in progress tracking.** Every run is recorded locally, so players can chart their progression and performance over time. Everything stays on the player's PC; the game needs no account and collects no telemetry.
 
 - **Genre:** Roguelite | Survival | Clicker
 - **Platform:** Steam (PC)
@@ -58,8 +59,7 @@ Corebound Protocol is a roguelite survival game where you must eliminate incomin
 - **Click + Automation:** active click-killing entities with (planned) turret support
 - **Three-Resource Economy:** silver (temporary upgrades), gems (permanent meta-progression), essence (unlockables)
 - **Roguelite Progression:** each run feeds permanent growth
-- **Stats & Trends:** individual progression with most-recent run and lifetime totals
-- **Player Comparison:** observe how one player's results compare to average player-base
+- **Stats & Trends:** individual progression with run data and lifetime totals
 
 ---
 
@@ -81,8 +81,7 @@ Corebound Protocol is a roguelite survival game where you must eliminate incomin
 | Core Loop | In progress |
 | Maps / Waves / Entities | In progress |
 | Resource / Upgrade Systems | In progress |
-| Local Stats | Not started |
-| Telemetry & Comparison Pipeline | Not started |
+| Local Stats Pipeline | Not started |
 | Steam Integration | Not started |
 
 **Current Milestone:** Production Documentation & Prototyping
@@ -96,11 +95,11 @@ All design and process documentation lives in this repository.
 
 | Document | Description |
 |----------|-------------|
-| [Game Design Document](docs/GDD.md) | Game design: loop, systems, entities, maps, resources, scope |
+| [Analytics](docs/Analytics.md) | The local observability pipeline: what is tracked, how it's stored, and how players see it |
 | [AssetLog](docs/AssetLog.md) | Source and license for every asset |
 | [ChangeLog](docs/ChangeLog.md) | Version history |
+| [Game Design Document](docs/GDD.md) | Game design: loop, systems, entities, maps, resources, scope |
 | [TechnicalDesign](docs/TechnicalDesign.md) | Architecture, stack choices, and engineering decisions (ADRs) |
-| [Analytics](docs/Analytics.md) | The observability pipeline: what is tracked, how, and how it's protected |
 | [media/](media/) | Diagrams and supporting material |
 
 ---
@@ -111,7 +110,7 @@ All design and process documentation lives in this repository.
 |----------|-------|
 | Language / Framework | C++17 with SFML 3.1.0 |
 | Platform SDK | Steamworks SDK (C++) (proposed) |
-| Stats Backend | Elasticsearch + Kibana (planned) behind custom ingest API |
+| Stats Storage | Local embedded database ([TBD: SQLite]); charts drawn in-game with SFML |
 | Art | Kenney Assets (CC0) |
 | Audio | *TBD* |
 | Version Control & CI | Git (private source repository), [CI *TBD*] |
@@ -123,8 +122,8 @@ All design and process documentation lives in this repository.
 - Native C++ development with SFML and the (proposed) Steamworks SDK
 - Shipping a complete product to a commercial storefront
 - Data-driven game design (wave and balance data in config, not code)
-- An end-to-end telemetry pipeline: collection, ingestion, storage, aggregation, and player-facing visualization
-- Privacy-conscious data handling
+- A local observability pipeline: structured events, storage, aggregation, and in-game dashboards
+- Privacy by design: stats never leave the player's PC
 - Testing, *TBD* CI, and versioned releases
 
 ---
@@ -175,7 +174,7 @@ All design and process documentation lives in this repository.
 - **Design & Programming:** Robert Logan
 - **Art:** Sprites from Kenney (CC0)
 - **Music & Sound:** *TBD*
-- **Special Thanks:** [Playtesters, friends, communities]
+- **Special Thanks:** *TBD*
 - **Third-Party Assets and Libraries:** see [AssetLog](docs/AssetLog.md)
 
 ---
