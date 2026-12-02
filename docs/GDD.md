@@ -1,10 +1,7 @@
-# [Game Title] — Game Design Document
-
-> **Version:** 0.1 | **Last Updated:** YYYY-MM-DD | **Author:** [Your Name]
-> **Status:** Draft / In Review / Locked
+# Corebound Protocol — Game Design Document
 
 - **Version:** 0.1
-- **Last Updated:** 2026-12-01
+- **Last Updated:** 2026-12-2
 - **Author:** Robert Logan
 - **Status:** Draft / Template
 
@@ -15,60 +12,42 @@
 ## Table of Contents
 
 1. [Overview](#1-overview)
-2. [Target Audience & Market](#2-target-audience-market)
-3. [Core Gameplay](#3-core-gameplay)
-4. [Game Mechanics & Systems](#4-game-mechanics-systems)
-5. [Game World & Narrative](#5-game-world-narrative)
-6. [Characters & Entities](#6-characters-entities)
-7. [Level / Content Design](#7-level-content-design)
-8. [Progression & Economy](#8-progression-economy)
-9. [User Interface & UX](#9-user-interface-ux)
-10. [Art Direction](#10-art-direction)
-11. [Audio Direction](#11-audio-direction)
-12. [Technical Overview](#12-technical-overview)
-13. [Monetization & Release Plan](#13-monetization-release-plan)
-14. [Production Plan](#14-production-plan)
-15. [Risks & Mitigations](#15-risks-mitigations)
-16. [Open Questions](#16-open-questions)
-17. [Appendix](#17-appendix)
-18. [Revision History](#18-revision-history)
+2. [Core Gameplay](#2-core-gameplay)
+3. [Entities](#3-entities)
+4. [Maps & Waves](#4-maps--waves)
+5. [Resources & Progression](#5-resources--progression)
+6. [UI & Accessibility](#6-ui--accessibility)
+7. [Art & Audio](#7-art--audio-direction)
 
 ---
 
 ## 1. Overview
 
 ### 1.1 Elevator Pitch
-*One or two sentences. What is the game and why is it compelling?*
+Corebound Protocol is a roguelite survival clicker game. Entities bound toward your core in escalating waves where you can click to damage them and/or use automated turrets to help defend your core. Resources earned in each run fuel temporary and permanent upgrades, and every run's stats are added to the lifetime total so you can see your own progression.
 
-[Pitch here]
+### 1.2 At a Glance
+| **Genre** |	Roguelite / Survival / Clicker |
+| **Sub-tags** |	Wave Defense, Incremental Progression, Stats-Driven |
+| **Perspective** |	2-D / Top-Down |
+| **Players** |	Single-player, with comparative stats |
+| **Platform** |	PC (Steam). OS targets: Windows / Linux |
+| **Input** |	Mouse & Keyboard |
+| **Typical Run Length** |	*TBD* |
 
-### 1.2 High Concept
-*A short paragraph expanding on the pitch.*
-
-### 1.3 Genre & Tags
-- **Primary Genre:** Roguelite Survival Clicker
-- **Sub-genres / Tags:** [tag], [tag], [tag]
-- **Perspective:** Top-Down
-- **Single-player / Multiplayer:** Single-player
-
-### 1.4 Platforms
-- **Primary:** PC (Steam)
-- **Supported OS:** Windows, Linux
-- **Input Methods:** Keyboard & mouse
-
-### 1.5 Design Pillars
+### 1.3 Design Pillars
 *3–5 core principles that guide every design decision. If a feature doesn't support a pillar, it's a candidate for cutting.*
 
 1. **Runs Give Variety** — each run allows a player to choose temporary upgrades using `silver` that align with their unique play-styles.
 2. **Meta-Progression Provides Comfort** — at the end of each run, `gems` can be spent to enhance overall player experience with permanent upgrades.
-3. **Progression & Comparison Analysis** — players will have the [optional] opportunity to view their own progression over time and/or how they compare with other players.
+3. **Progression & Comparison Analysis** — players will have the *optional* opportunity to view their own progression over time and/or how they compare with other players.
 
-### 1.6 Unique Selling Points (USPs)
+### 1.4 Unique Selling Points (USPs)
 - [What makes this game different from similar titles?]
 - [ ]
 - [ ]
 
-### 1.7 Comparable Titles
+### 1.5 Comparable Titles
 | Title | What We Take From It | How We Differ |
 |-------|----------------------|---------------|
 | [Game A] | | |
@@ -76,338 +55,127 @@
 
 ---
 
-## 2. Target Audience & Market
+## 2. Core Gameplay
 
-- **Target Player Profile:** [age range, play habits, favorite genres]
-- **Player Motivations:** Challenges with accuracy and speed, relaxation with potential automation, [challenge, exploration, story, mastery, relaxation, etc.]
-- **Session Length:** [e.g., 15–30 min sessions]
-- **Estimated Total Playtime:** [e.g., 6–10 hours]
-- **Content Rating Target:** [ESRB / PEGI target and reasoning]
-- **Market Notes:** [niche size, trends, competition]
-
----
-
-## 3. Core Gameplay
-
-### 3.1 Core Loop
-*Describe the moment-to-moment loop, then the session loop, then the long-term loop.*
-
-- **Moment-to-moment (seconds):** The player must defend their core as enemies spawn and travel towards their core. As enemies are defeated, resources are collected for temporary or permanent upgrades. 
-- **Short-term (minutes):** [ ]
-- **Long-term (hours):** [ ]
-
-*(Optionally add a diagram.)*
-
+### 2.1 Core Loop
+- **Moment-to-Moment:** Click to deal damage to approaching entities. Turrets (proposed) attack automatically.
+- **Per Wave:** Defend against a wave, collect resources, spend silver on temporary upgrades.
+- **Per Run:** Clear every wave of the chosen map and difficulty to win. The run ends in defeat if the core is destroyed.
+- **Between Runs:** Spend gems on permanent upgrades, spend essence to unlock systems and maps, review stats.
 ```
-[Action] → [Feedback] → [Reward] → [New Challenge] → [Action]
+Click/Turrets → Entities defeated → Silver & gems drop → Upgrade → Tougher wave → ... → Final wave + boss
+                                                          ↓ (run ends)
+                                  Gems → permanent upgrades | Essence → unlocks
 ```
 
-### 3.2 Player Goals
-- **Immediate:** Survive waves of enemies and collect resources for permanent progression.
-- **Mid-term:** [ ]
-- **Ultimate:** [ ]
+### 2.2 Win / Lose
+- **Win a Run:** Clear all waves scheduled for the selected difficulty on the selected map. The final wave includes a boss entity.
+- **Lose a Run:** Core health reaches zero.
+- **Consequence of Losing:** Keep gems and essence earned. Silver and temporary upgrades reset. [TBD: confirm]
+- **Consequence of Winning:** [TBD: bonus essence, first-clear rewards, next difficulty unlocks]
 
-### 3.3 Win / Lose Conditions
-- **Win:** Sucessfully enduring all waves per map per difficulty.
-- **Lose / Fail State:** Player core health reaches 0.
-- **Consequences of Failure:** Lose portion of / all accumulated resources (based on difficulty).
+### 2.3 Controls
+| Action | Mouse/Keyboard | Controller | Notes |
+|--------|----------------|------------|-------|
+| Primary click (damage) | Left click |	[TBD] | |
+| Secondary / ability | [TBD] |	[TBD]	| |
+| Open upgrade panel | [TBD] | [TBD] | |
+| Pause / menu | Esc | [TBD] | |	
 
-### 3.4 Controls
-| Action | Keyboard/Mouse | Notes |
-|--------|----------------|-------|
-| Move | | |
-| Primary action | | |
-| Secondary action | | |
-| Interact | | |
-| Pause / Menu | | |
+### 2.4 Turrets (Proposed System)
+Automation that attacks approaching entities without player input.
 
-### 3.5 Camera
-[Camera behavior, constraints, any special rules]
+| Turret | Targeting	Damage | Fire Rate | Range | Cost | Notes |
+|--------|-------------------|-----------|-------|------|-------|
+| [TBD]	|
 
----
-
-## 4. Game Mechanics & Systems
-
-*Repeat the template below for each mechanic or system.*
-
-### 4.1 [Mechanic / System Name]
-- **Purpose:** [What player experience does this support? Which pillar?]
-- **Description:** [How does it work?]
-- **Rules & Parameters:** [Values, limits, formulas, cooldowns]
-- **Player Interaction:** [Inputs and feedback]
-- **Interactions With Other Systems:** [ ]
-- **Edge Cases:** [ ]
-- **Status:** Idea / Designed / Prototyped / Implemented / Polished
-
-### 4.2 [Mechanic / System Name]
-*(Same structure)*
-
-### 4.3 Difficulty & Balancing
-- **Difficulty Curve:** [ ]
-- **Difficulty Options:** [ ]
-- **Balancing Approach:** [spreadsheets, playtests, telemetry]
-- **Tunable Values Location:** [e.g., config files / data tables]
+- **Acquisition:** [TBD: bought with silver during a run? unlocked with essence? upgraded with gems?]
+- **Placement:** [TBD: fixed slots around the core / free placement / auto-placed]
+- **Limits:** [TBD: max turrets, upgrade caps]
+- **Status:** Proposed
 
 ---
 
-## 5. Game World & Narrative
+## 3. Entities
+**Target:** at least 6 entity types with unique behaviors, plus 1 boss that appears in the final wave of each run.
 
-### 5.1 Setting
-[World, time period, tone, themes]
+| Name | Behavior |	Speed | Health | Threat | First Appears | Counterplay |
+|------|----------|-------|--------|--------|---------------|-------------|
+| Basic | Normal |  |  |  |  |  |
+| Sprinter | Faster speed and smaller size |  |  |  |  |  |
+| Tank | Slow speed, more health, large size |  |  |  |  |  |
+| [Entity 4] | [TBD] |  |  |  |  |  |
+| [Entity 5] | [TBD] |  |  |  |  |  |
+| [Entity 6] | [TBD] |  |  |  |  |  |
+| [Boss] | [TBD: phases, special attacks] |  |  | High | Final wave	|  |
 
-### 5.2 Story Summary
-*Skip or shorten if the game has minimal narrative.*
-
-- **Premise:** [ ]
-- **Structure:** [Acts / chapters / emergent]
-- **Ending(s):** [ ]
-
-### 5.3 Narrative Delivery
-[Cutscenes, dialogue, environmental storytelling, text, etc.]
-
-### 5.4 Lore & World Rules
-[Anything that must stay consistent]
+*Design test for each entity: does it force the player to do something different (target priority, upgrade choice, turret placement)? If not, it's a reskin.*
 
 ---
 
-## 6. Characters & Entities
+## 4. Maps & Waves
 
-### 6.1 Player Character
-- **Name / Archetype:** [ ]
-- **Abilities:** [ ]
-- **Stats:** [ ]
-- **Customization:** [ ]
+### 4.1 Maps and Difficulties
+**Target:** 10 maps × 3 difficulties = 30 wave sets.
 
-### 6.2 Non-Player Characters
-| Name | Role | Behavior / Purpose | Notes |
-|------|------|--------------------|-------|
-| | | | |
+| Map | Unlock Requirement | Theme | Special Rules / Entity Mix | Difficulties |
+|-----|--------------------|-------|----------------------------|--------------|
+| Map 1 | Available at start | [TBD] |  | Easy / Normal / Hard [TBD names] |
+| Map 2	| [TBD essence cost] |  |  |  |
+| Maps 3–10 |	[TBD] |  |  |  |
 
-### 6.3 Enemies / Opponents
-| Name | Type | Behavior / AI Summary | Weakness | Threat Level |
-|------|------|-----------------------|----------|--------------|
-| - | Basic | Normal speed, normal health | N/A | Low |
-| - | Fast | High speed, low health | N/A | High |
-| - | Tank | Low speed, high health | N/A | Mid |
-| | | | |
+### 4.2 Waves and Difficulty
+Difficulty per map is controlled by waves of oncoming entities.
 
-### 6.4 Items, Pickups & Interactables
-| Name | Category | Effect | Acquisition |
-|------|----------|--------|-------------|
-| Silver | Resource | In-run upgrades | Drops from enemies (see section 8.2) |
-| Gems | Resource | Permanent upgrades | Drops from enemies (see section 8.2) |
-| Essence | Resource | System / map unlocks | Drops from enemies (see section 8.2) |
+| Field | Design |
+|-------|--------|
+| Wave definition | [TBD: data file listing entity types, counts, spawn timing, and spawn locations] |
+| Waves per difficulty | [TBD: e.g., 10 / 15 / 20] |
+| Scaling |	[TBD: per-wave multipliers for count, health, speed] |
+| What changes between difficulties	| [TBD: wave count, entity mix, stat multipliers, rewards] |
+| Boss wave | Final wave of every difficulty |
+| Authoring approach | [TBD: hand-authored vs. templates + per-map modifiers. 30 hand-authored wave sets is a lot of balancing work; a template approach keeps it manageable] |
 
 ---
 
-## 7. Level / Content Design
+## 5. Resources & Progression
+| Resource | Role | Persists Between Runs? | Earned From | Spent On |
+|----------|------|------------------------|-------------|----------|
+| Silver |Temporary upgrades | No (resets each run) | [TBD: defeating entities]	| In-run upgrades |
+| Gems | Permanent upgrades |	Yes |	[TBD: entity drops, wave milestones] | Permanent upgrade tree |
+| Essence |	Unlocks systems and maps | Yes | [TBD: end-of-run reward, milestones] |	Unlocking systems and maps |
 
-### 7.1 Structure
-[Linear / hub / open world / procedural / hybrid]
-- **Overall Structure:** Menu-driven, stage-based with free level selection.
-- **Difficulty Structure:** Tiered per-map progression / gated difficulty escalation (prior difficulty level must be won before accessing successive difficulty level)
+### 5.1 Upgrades
+| Name | Type (Temp/Perm) |	Effect | Cost |	Max Level	| Notes |
+|------|------------------|--------|------|-----------|-------|
+| [TBD] |  |  |  |  |  |
 
-### 7.2 Level / Map List
-| # | Name | Theme | Purpose / New Concept Introduced | Est. Time |
-|---|------|-------|----------------------------------|-----------|
-| 1 | | | | |
-| 2 | | | | |
+### 5.2 Unlockable Systems and Maps
+| Unlock | Cost (Essence) | Effect | Order |
+|--------|----------------|--------|-------|
+| Turrets |	[TBD]	|  |  |
+| Overdrive | [TBD] |  |  |
+| Map 2 |	[TBD]	|  |  |
+| [TBD]	|  |  |  |
 
-### 7.3 Level Design Principles
-- [Teaching new mechanics]
-- [Pacing guidelines]
-- [Landmarks / navigation aids]
-
-### 7.4 Procedural Generation (if applicable)
-[Rules, seeds, constraints, tuning]
-
-### 7.5 Tutorial / Onboarding
-[How the player learns the game in the first 10 minutes]
-
----
-
-## 8. Progression & Economy
-
-### 8.1 Player Progression
-[XP, unlocks, skill trees, gear, narrative gating]
-
-### 8.2 Resources & Currencies
-| Resource | Source | Drop Chance | Notes |
-|----------|--------|------|-------|
-| Silver | | | |
-| Gems | | | |
-| Essence | | | |
-
-### 8.3 Unlock Schedule
-[What unlocks when]
-
-### 8.4 Save System
-- **Save Type:** [Auto / manual / checkpoint]
-- **Save Data Includes:** [ ]
-- **Cloud Saves:** [Steam Cloud: yes / no]
-
-### 8.5 Achievements
-| Name | Description | Type |
-|------|-------------|------|
-| | | |
+### 5.3 Save and Persistence
+- **Persisted:** gems, essence, permanent upgrades, unlocks, settings, lifetime stats.
+- **Not persisted:** silver, temporary upgrades, current wave (unless mid-run saves are added: [TBD]).
+- **Cloud saves:** [TBD: Steam Cloud yes/no]
 
 ---
 
-## 9. User Interface & UX
-
-### 9.1 Screen Flow
-```
-Boot → Main Menu → [Play / Options / Credits / Quit]
-Play → Gameplay → Pause → [Resume / Options / Main Menu]
-```
-
-### 9.2 HUD
-[Elements shown during play and their purpose]
-
-### 9.3 Menus
-[Main menu, pause, settings, inventory, etc.]
-
-### 9.4 Settings
-- **Video:** [resolution, fullscreen, vsync, frame cap]
-- **Audio:** [master, music, SFX, voice]
-- **Controls:** [rebinding, sensitivity]
-- **Gameplay:** [difficulty, assists]
-
-### 9.5 Accessibility
-- [Colorblind options]
-- [Subtitle / text size options]
-- [Remappable controls]
-- [Reduced motion / screen shake toggle]
-- [Other]
-
-### 9.6 Localization
-- **Launch Languages:** English
-- **Planned Later:** Spanish
+## 6. UI & Accessibility
+- **Screen Flow:** First-launch data-sharing choice → Main Menu → Map & Difficulty Select → Run → Run Summary → Upgrades/Unlocks → Stats → Settings.
+- **HUD:** core health, wave number, silver, active upgrades, [TBD].
+- **Stats Screen:** see [Analytics](docs/Analytics.md)
+- **Settings:** video (resolution, fullscreen, vsync), audio (master, music, SFX), controls, data-sharing toggle and "your data" panel.
+- **Accessibility:** [TBD: colorblind-safe entity colors, UI scale, screen-shake toggle, remappable controls, click-alternatives for players who can't click rapidly (e.g., hold-to-click)]
 
 ---
 
-## 10. Art Direction
-
-- **Visual Style:** [pixel art / low-poly / hand-painted / stylized / realistic]
-- **Mood & Tone:** [ ]
-- **Color Palette:** [hex values or reference]
-- **Reference / Mood Board:** [link or image path]
-- **Resolution & Scale Standards:** [e.g., 16x16 tiles, 1080p target]
-- **Animation Style:** [ ]
-- **VFX Style:** [ ]
-- **Asset Pipeline Summary:** [tools and formats; see ASSET_LOG.md for per-asset tracking]
-
----
-
-## 11. Audio Direction
-
-- **Music Style:** [genre, instrumentation, adaptive/static]
-- **Sound Design Style:** [ ]
-- **Voice / Dialogue:** [none / text only / voiced]
-- **Audio Event List:** [link to sheet or ASSET_LOG.md]
-- **Mixing Notes:** [ ]
-
----
-
-## 12. Technical Overview
-
-*Keep this high level; detailed architecture can live in a separate TECH_DESIGN.md.*
-
-- **Engine / Framework:** [ ]
-- **Language(s):** [ ]
-- **Target Performance:** [e.g., 60 FPS on minimum spec]
-- **Minimum Specs:** [OS, CPU, GPU, RAM, storage]
-- **Recommended Specs:** [ ]
-- **Third-Party Libraries / Middleware:** [ ]
-- **Steamworks Features:** [Achievements / Cloud / Leaderboards / Trading Cards / Workshop / Input]
-- **Build & Deployment:** [CI, build targets, branching]
-- **Version Control:** [Private repo for source; public repo for documentation only]
-
----
-
-## 13. Monetization & Release Plan
-
-### 13.1 Business Model
-- **Pricing:** [price point and rationale]
-- **DLC / Post-launch Content:** [ ]
-- **Microtransactions:** [None / describe]
-- **Regional Pricing:** [Steam defaults / custom]
-
-### 13.2 Steam Store Page Checklist
-- [ ] Capsule art (all required sizes)
-- [ ] Screenshots (min. 5)
-- [ ] Trailer
-- [ ] Short description
-- [ ] Long description
-- [ ] Tags & genres
-- [ ] System requirements
-- [ ] Content survey / age rating
-- [ ] Steamworks app fee paid & tax/banking info complete
-- [ ] Coming Soon page live (aim for several months pre-launch)
-- [ ] Demo / Playtest (optional)
-
-### 13.3 Marketing & Community
-- **Channels:** [Discord, social media, devlog, press kit]
-- **Wishlist Goals:** [ ]
-- **Press Kit Location:** [ ]
-
----
-
-## 14. Production Plan
-
-### 14.1 Scope
-- **MVP (must-have):** [ ]
-- **Target (should-have):** [ ]
-- **Stretch (nice-to-have):** [ ]
-- **Explicitly Cut / Out of Scope:** [ ]
-
-### 14.2 Milestones
-| Milestone | Description | Target Date | Status |
-|-----------|-------------|-------------|--------|
-| Prototype | Core loop playable | YYYY-MM-DD | |
-| Vertical Slice | One polished representative section | YYYY-MM-DD | |
-| Alpha | Feature complete | YYYY-MM-DD | |
-| Beta | Content complete, bug fixing | YYYY-MM-DD | |
-| Release Candidate | Ship-ready build | YYYY-MM-DD | |
-| Launch | Steam release | YYYY-MM-DD | |
-| Post-launch | Patches / updates | YYYY-MM-DD | |
-
-### 14.3 Testing Plan
-- **Playtesting:** [who, when, how feedback is collected]
-- **QA:** [test plans, bug tracking tool]
-- **Compatibility Testing:** [hardware, OS, Steam Deck]
-
----
-
-## 15. Risks & Mitigations
-
-| Risk | Likelihood | Impact | Mitigation |
-|------|------------|--------|------------|
-| Scope creep | | | |
-| Performance issues | | | |
-| Asset licensing issues | | | |
-| Burnout / schedule slip | | | |
-
----
-
-## 16. Open Questions
-
-- [ ] [Question 1]
-- [ ] [Question 2]
-
----
-
-## 17. Appendix
-
-- **Glossary:** [Game-specific terms]
-- **References & Inspiration:** [ ]
-- **Related Documents:** README.md, ASSET_LOG.md, TECH_DESIGN.md, CHANGELOG.md
-- **Concept Art / Diagrams:** [paths]
-
----
-
-## 18. Revision History
-
-| Version | Date | Author | Summary of Changes |
-|---------|------|--------|--------------------|
-| 0.1 | YYYY-MM-DD | [Name] | Initial draft |
+## 7. Art & Audio Direction
+- **Visual Style:** Simple, readable shapes. Sprites from Kenney asset packs (CC0). [TBD: pack names; palette]
+- **Readability Rule:** entity types must be distinguishable at a glance during busy waves (distinct silhouette and color per type).
+- **Audio:** [TBD source and style; clear cues for hits, wave start, boss arrival, low core health]
+- **Asset Sources:** tracked in [Asset Log](AssetLog.md)
