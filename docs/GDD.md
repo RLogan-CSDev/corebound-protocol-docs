@@ -3,9 +3,9 @@
 - **Version:** 0.1
 - **Last Updated:** 2026-12-2
 - **Author:** Robert Logan
-- **Status:** Draft / Template
+- **Status:** Draft
 
-*This is a living document. Keep sections short and update them as design decisions change. Record major changes in the Revision History at the bottom.*
+*Living document. Items marked [TBD] are decisions still to be made. Technical implementation lives in TechnicalDesign.md; the stats and observability feature lives in Analytics.md.*
 
 ---
 
@@ -18,6 +18,7 @@
 5. [Resources & Progression](#5-resources--progression)
 6. [UI & Accessibility](#6-ui--accessibility)
 7. [Art & Audio](#7-art--audio-direction)
+8. [Stats & Progress Tracking](#8-stats--progress-tracking)
 
 ---
 
@@ -27,25 +28,21 @@
 Corebound Protocol is a roguelite survival clicker game. Entities bound toward your core in escalating waves where you can click to damage them and/or use automated turrets to help defend your core. Resources earned in each run fuel temporary and permanent upgrades, and every run's stats are added to the lifetime total so you can see your own progression.
 
 ### 1.2 At a Glance
-| **Genre** |	Roguelite / Survival / Clicker |
-| **Sub-tags** |	Wave Defense, Incremental Progression, Stats-Driven |
-| **Perspective** |	2-D / Top-Down |
-| **Players** |	Single-player, with comparative stats |
-| **Platform** |	PC (Steam). OS targets: Windows / Linux |
-| **Input** |	Mouse & Keyboard |
-| **Typical Run Length** |	*TBD* |
+- **Genre:** Roguelite / Survival / Clicker
+- **Sub-tags:** Wave Defense, Incremental Progression, Stats-Driven
+- **Perspective:** 2-D / Top-Down
+- **Players:** Single-player
+- **Platform:**	PC (Steam). OS targets: Windows / Linux
+- **Input:** Mouse & Keyboard
+- **Typical Run Length:**	*TBD*
 
 ### 1.3 Design Pillars
-*3–5 core principles that guide every design decision. If a feature doesn't support a pillar, it's a candidate for cutting.*
-
 1. **Runs Give Variety** — each run allows a player to choose temporary upgrades using `silver` that align with their unique play-styles.
 2. **Meta-Progression Provides Comfort** — at the end of each run, `gems` can be spent to enhance overall player experience with permanent upgrades.
-3. **Progression & Comparison Analysis** — players will have the *optional* opportunity to view their own progression over time and/or how they compare with other players.
+3. **Progression Analysis** — players will have the opportunity to view their own progression over time.
 
 ### 1.4 Unique Selling Points (USPs)
-- [What makes this game different from similar titles?]
-- [ ]
-- [ ]
+**Your progress, made visible.** Every run is recorded on the player's own PC and shown through stats, history, and trend charts. No account, no internet connection, and no data leaves the machine. See [Analytics](Analytics.md).
 
 ### 1.5 Comparable Titles
 | Title | What We Take From It | How We Differ |
@@ -179,3 +176,14 @@ Difficulty per map is controlled by waves of oncoming entities.
 - **Readability Rule:** entity types must be distinguishable at a glance during busy waves (distinct silhouette and color per type).
 - **Audio:** [TBD source and style; clear cues for hits, wave start, boss arrival, low core health]
 - **Asset Sources:** tracked in [Asset Log](AssetLog.md)
+
+---
+
+## 8. Stats & Progress Tracking
+Full design in [Analytics](Analytics.md)
+
+- **Per-run stats:** waves reached, clear time, entities defeated, click vs. turret damage, resources earned, upgrades bought, cause of loss.
+- **Lifetime stats:** totals, personal bests per map and difficulty, win/loss counts, play time.
+- **Progress over time:** history list and trend charts (e.g., "+12% waves reached vs. your last 10 runs").
+- **Local only:** stats are stored on the player's PC. No account, no internet needed, nothing uploaded.
+- **Player control:** export to CSV and reset stats from the settings menu.
