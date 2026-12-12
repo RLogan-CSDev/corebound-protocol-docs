@@ -75,6 +75,10 @@ Click/Turrets → Entities defeated → Silver & gems drop → Upgrade → Tough
 | Action | Mouse/Keyboard | Controller | Notes |
 |--------|----------------|------------|-------|
 | Primary click (damage) | Left click |	[TBD] | |
+| Upgrade 1 | Q | [TBD] |  |
+| Upgrade 2 | W | [TBD] |  |
+| Upgrade 3 | E | [TBD] |  |
+| Skip Upgrades | R | [TBD] |  |
 | Secondary / ability | [TBD] |	[TBD]	| |
 | Open upgrade panel | [TBD] | [TBD] | |
 | Pause / menu | Esc | [TBD] | |	
@@ -98,15 +102,43 @@ Automation that attacks approaching entities without player input.
 
 | Name | Behavior |	Speed | Health | Threat | First Appears | Counterplay |
 |------|----------|-------|--------|--------|---------------|-------------|
-| Basic | Normal |  |  |  |  |  |
-| Sprinter | Faster speed and smaller size |  |  |  |  |  |
-| Tank | Slow speed, more health, large size |  |  |  |  |  |
+| Basic | Normal | 100 | 2 |  |  |  |
+| Sprinter | Faster speed and smaller size | 180 | 1 |  |  |  |
+| Tank | Slow speed, more health, large size | 50 | 5 |  |  |  |
 | [Entity 4] | [TBD] |  |  |  |  |  |
 | [Entity 5] | [TBD] |  |  |  |  |  |
 | [Entity 6] | [TBD] |  |  |  |  |  |
 | [Boss] | [TBD: phases, special attacks] |  |  | High | Final wave	|  |
 
 *Design test for each entity: does it force the player to do something different (target priority, upgrade choice, turret placement)? If not, it's a reskin.*
+
+### 3.1 Entity Drop Percentages
+| Name | Resource | Drop Chance | Amount |
+|------|----------|-------------|--------|
+| Basic | Silver | 93% | 1 |
+| Basic | Gems | 1.5% | 1 |
+| Basic | Essence | 0.5% | 1 |
+| Basic | Nothing | 5% | 0 |
+| Fast | Silver | 30% | 1 |
+| Fast | Gems | 15% | 1 |
+| Fast | Essence | 5% | 1 |
+| Fast | Nothing | 50% | 0 |
+| Tank | Silver | 40% | 1 |
+| Tank | Gems | 20% | 1 |
+| Tank | Essence | 10% | 1 |
+| Tank | Nothing | 30% | 0 |
+| [Entity 4] | Silver |  |  |
+| [Entity 4] | Gems |  |  |
+| [Entity 4] | Essence |  |  |
+| [Entity 4] | Nothing |  | 0 |
+| [Entity 5] | Silver |  |  |
+| [Entity 5] | Gems |  |  |
+| [Entity 5] | Essence |  |  |
+| [Entity 5] | Nothing |  | 0 |
+| [Entity 6] | Silver |  |  |
+| [Entity 6] | Gems |  |  |
+| [Entity 6] | Essence |  |  |
+| [Entity 6] | Nothing |  | 0 |
 
 ---
 
@@ -145,7 +177,9 @@ Difficulty per map is controlled by waves of oncoming entities.
 ### 5.1 Upgrades
 | Name | Type (Temp/Perm) |	Effect | Cost |	Max Level	| Notes |
 |------|------------------|--------|------|-----------|-------|
-| [TBD] |  |  |  |  |  |
+| Click Damage | Temp | +1 Click Damage | 15 Silver | N/A | *Following PT-001, too strong* |
+| Heal | Temp | +5 to current health (no overflow) | 5 Silver | N/A | *Following PT-001, pointless upgrade* |
+| Max Health | Temp | +5 Max Health | 10 Silver | N/A | *Following PT-001, pointless upgrade* |
 
 ### 5.2 Unlockable Systems and Maps
 | Unlock | Cost (Essence) | Effect | Order |
@@ -165,7 +199,7 @@ Difficulty per map is controlled by waves of oncoming entities.
 ## 6. UI & Accessibility
 - **Screen Flow:** First-launch data-sharing choice → Main Menu → Map & Difficulty Select → Run → Run Summary → Upgrades/Unlocks → Stats → Settings.
 - **HUD:** core health, wave number, silver, active upgrades, [TBD].
-- **Stats Screen:** see [Analytics](docs/Analytics.md)
+- **Stats Screen:** see [Analytics](Analytics.md)
 - **Settings:** video (resolution, fullscreen, vsync), audio (master, music, SFX), controls, data-sharing toggle and "your data" panel.
 - **Accessibility:** [TBD: colorblind-safe entity colors, UI scale, screen-shake toggle, remappable controls, click-alternatives for players who can't click rapidly (e.g., hold-to-click)]
 
