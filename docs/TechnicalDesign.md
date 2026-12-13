@@ -336,6 +336,13 @@ flowchart TD
 - **Alternatives Considered:** An Inheritance tree was considered, but the economy is not an object that the player must interact with, nor is it a system that exists in the game independently.
 - **Consequences:** Positive results so far - more to follow.
 
+### ADR-002: CI / CD Pipeline - Jenkins
+- **Date:** 2026-12-13
+- **Status:** Integrated
+- **Context:** 
+- **Decision:** 
+- **Alternative:** 
+
 ### ADR-002: [Decision Title]
 - **Date:** YYYY-MM-DD
 - **Status:** Proposed / Accepted / Superseded by ADR-XXX
