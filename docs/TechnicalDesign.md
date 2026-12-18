@@ -1,9 +1,10 @@
-# [Game Title] — Technical Design Document
+# Corebound Protocol — Technical Design Document
 
-> **Version:** 0.1 | **Last Updated:** YYYY-MM-DD | **Author:** [Your Name]
-> **Status:** Draft / Active / Locked
+> **Version:** 0.1.0 | **Last Updated:** 2026-12-18 | **Author:** Robert Logan
 
-*This document describes **how** the game is built, at a high level. It complements [GDD.md](GDD.md), which describes **what** the game is. Because the source code is private, this document is written to show engineering thinking: decisions, trade-offs, and results, without exposing implementation details.*
+> **Status:** In-Progress
+
+*This document describes **how** the game is built, at a high level. It complements the [Game Design Document](GDD.md), which describes **what** the game is. Because the source code is private, this document is written to show engineering thinking: decisions, trade-offs, and results, without exposing implementation details.*
 
 ---
 
@@ -12,44 +13,29 @@
 1. [Goals & Constraints](#1-goals--constraints)
 2. [Technology Stack](#2-technology-stack)
 3. [Architecture Overview](#3-architecture-overview)
-4. [Core Systems](#4-core-systems)
-5. [Data Management](#5-data-management)
-6. [Rendering & Graphics](#6-rendering--graphics)
-7. [Audio Pipeline](#7-audio-pipeline)
-8. [Input Handling](#8-input-handling)
-9. [AI & Gameplay Logic](#9-ai--gameplay-logic)
-10. [Physics & Collision](#10-physics--collision)
-11. [Save System & Persistence](#11-save-system--persistence)
-12. [Steamworks Integration](#12-steamworks-integration)
-13. [Performance](#13-performance)
-14. [Tooling & Build Pipeline](#14-tooling--build-pipeline)
-15. [Testing & Quality Assurance](#15-testing--quality-assurance)
-16. [Security & Anti-Tamper](#16-security--anti-tamper)
-17. [Repository & Branching Strategy](#17-repository--branching-strategy)
-18. [Technical Risks & Debt](#18-technical-risks--debt)
-19. [Architecture Decision Records](#19-architecture-decision-records)
-20. [Revision History](#20-revision-history)
+4. [Data Management](#4-data-management)
+5. [Save System & Persistence](#5-save-system--persistence)
+6. [Steamworks Integration](#6-steamworks-integration)
+7. [Performance](#7-performance)
+8. [Tooling & Build Pipeline](#8-tooling--build-pipeline)
+9. [Testing & Quality Assurance](#9-testing--quality-assurance)
+10. [Repository & Branching Strategy](#10-repository--branching-strategy)
+11. [Technical Risks & Debt](#11-risk-analysis)
+12. [Architecture Decision Records](#12-architecture-decision-records)
 
 ---
 
 ## 1. Goals & Constraints
-
 ### 1.1 Technical Goals
-- [e.g., Stable 60 FPS on minimum spec hardware]
-- [e.g., Fast load times (< X seconds)]
-- [e.g., Data-driven content so designers can tune without code changes]
-- [e.g., Maintainable codebase that one developer can manage]
+- Maintainable codebase that one developer can manage.
 - Data-driven content for improving game development quality.
-- Telemetry observability pipeline for individual players.
+- Telemetry observability pipeline at the individual level for players.
+- Practice using software engineering tools.
 
 ### 1.2 Constraints
-- **Timeline:** [ ]
-- **Platform Requirements:** [ ]
-- **Licensing Constraints:** [Engine/library licenses that affect commercial release]
-
-### 1.3 Non-Goals
-*What this architecture deliberately does not try to do.*
-- [ ]
+- **Timeline:** *TBD*
+- **Platform Requirements:** *TBD*
+- **Licensing Constraints:** None as of last update
 
 ---
 
@@ -60,28 +46,17 @@
 | Engine / Framework | SFML | 3.1.0 | Most familiarity from reading John Horton's C++ Game Programming book | None |
 | Primary Language | C++ | 17 | Most familiarity from university coursework | Python for general personal development but with a Steam release and Engine knowledge, opted against |
 | Scripting / Tooling Language | | | | |
-| Rendering API | | | | |
-| Physics | | | | |
-| Audio Middleware | | | | |
 | UI Framework | | | | |
 | Serialization Format | | | | |
-| Build System | | | | |
-| CI/CD | | | | |
-| Version Control | Git | | | |
-
-### 2.1 Third-Party Dependencies
-*Full license details belong in [ASSET_LOG.md](ASSET_LOG.md).*
-
-| Dependency | Purpose | License | Risk Notes |
-|------------|---------|---------|------------|
-| | | | |
+| Build System | CMake | 3.28 | Allows easy portability between different operating systems | None |
+| CI/CD | Jenkins | 2.580.3 | The company I am with at time of decision uses Jenkins so I wanted practice using it, too | None |
+| Version Control | Git |  | Easiest to control from the command line | None |
 
 ---
 
 ## 3. Architecture Overview
-
 ### 3.1 High-Level Diagram
-*Replace with a real diagram (e.g., Mermaid, draw.io export in `docs/diagrams/`).*
+*In Progress*
 
 ```mermaid
 flowchart TD
@@ -94,136 +69,59 @@ flowchart TD
 ```
 
 ### 3.2 Architectural Style
-[e.g., Entity-Component-System, component-based GameObjects, state machines, event-driven, layered]
+Current style is using a **state machine**. The game runs from one screen to the next which is modeled appropriately as different game states. As different game states surface, the implementation has been simple by adding a new game state enumeration and triggering this in the main game logic interface.
 
-**Rationale:** [Why this approach fits the game]
+**Rationale:** Game logic and rules are easily isolated within a particular mode. Code becomes more manageable and easier to read when rendering and updating the game.
 
 ### 3.3 Main Loop
-- **Update model:** [Fixed timestep / variable / hybrid]
-- **Update order:** [Input → AI → Physics → Gameplay → Animation → Render]
-- **Frame pacing:** [VSync, frame cap, delta-time handling]
+- **Update model:** Currently a fixed set of states with more variable state transitions planned
+- **Update order:** Main Menu > Playing > Wave Transition > Upgrade Menu > Game Over
+- **Frame pacing:** Delta time handling
 
-### 3.4 Module Boundaries
-| Module | Responsibility | Depends On | Exposes |
-|--------|----------------|------------|---------|
-| Core | | | |
-| Gameplay | | | |
-| UI | | | |
-| Audio | | | |
-| Platform | | | |
+### 3.4 Communication Patterns
+Corebound Protocol uses a "Run Statistics Writer" that writes a log in the format of a .csv file. The run statistics currently document a runs metrics that helps balance the game and will be useful later in displaying individual run performance. It is planned to add a .json pipeline for metric digestion (see ADR-004).
 
-### 3.5 Communication Patterns
-[Events/messages, observers, direct calls, dependency injection, service locator. Include when each is used.]
-
-### 3.6 Directory / Project Structure
-*High-level only; no need to expose file contents.*
+### 3.5 Directory / Project Structure
 
 ```
-/Game
-  /Core
-  /Gameplay
-  /UI
-  /Audio
-  /Data
-  /Platform
-/Tools
-/Tests
+/CoreboundProtocol
+  /assets
+  /bin
+  /build
+  /docs
+  /include
+  /licenses
+  /logs
+  /out
+  /src
+CMakeLists.txt
+Jenkinsfile
 ```
 
 ---
 
-## 4. Core Systems
+## 4. Data Management
 
-*Repeat this block for each major system (e.g., player controller, combat, inventory, dialogue, camera, scene management).*
-
-### 4.1 [System Name]
-- **Purpose:** [ ]
-- **Design Approach:** [ ]
-- **Key Classes / Components (conceptual):** [ ]
-- **Data Inputs / Outputs:** [ ]
-- **Dependencies:** [ ]
-- **Known Limitations:** [ ]
-- **Status:** Not started / In progress / Complete / Needs refactor
-
-### 4.2 [System Name]
-*(Same structure)*
+- **Data-Driven Design Approach:** *TBD*
+- **Data Formats:** CSV
+- **Content Pipeline:** *TBD*
+- **Validation:** *TBD*
+- **Balance Tuning Workflow:** spreadsheet > data > game
 
 ---
 
-## 5. Data Management
+## 5. Save System & Persistence
 
-- **Data-Driven Design Approach:** [what is configured via data vs. hardcoded]
-- **Data Formats:** [JSON / YAML / CSV / ScriptableObjects / custom binary]
-- **Content Pipeline:** [how raw content becomes shipped content]
-- **Validation:** [schema checks, build-time validation]
-- **Hot Reloading:** [Yes / No / Editor only]
-- **Balance Tuning Workflow:** [spreadsheet → data → game]
-
----
-
-## 6. Rendering & Graphics
-
-- **Rendering Approach:** [forward / deferred / 2D sprite batching]
-- **Camera System:** [ ]
-- **Lighting:** [ ]
-- **Shaders & Post-Processing:** [ ]
-- **UI Rendering:** [ ]
-- **Resolution & Aspect Ratio Support:** [ ]
-- **Optimization Techniques:** [batching, culling, LOD, atlasing, pooling]
-- **Graphics Settings Exposed to Player:** [ ]
+- **Save Format:** *TBD*
+- **Versioning & Migration Strategy:** *TBD*
+- **Corruption Handling:** *TBD*
+- **Save Location:** *TBD*
+- **Steam Cloud:** Planned and *TBD*
 
 ---
 
-## 7. Audio Pipeline
-
-- **Audio Engine / Middleware:** [ ]
-- **Music System:** [layers, crossfades, adaptive logic]
-- **SFX Management:** [pooling, priority, voice limits]
-- **Mixing:** [buses, ducking, volume categories]
-- **Asset Formats & Compression:** [ ]
-
----
-
-## 8. Input Handling
-
-- **Input Abstraction:** [action maps / rebinding layer]
-- **Supported Devices:** [keyboard, mouse, gamepads, Steam Deck]
-- **Steam Input:** [Used / Not used]
-- **Rebinding & Persistence:** [ ]
-- **Input Buffering / Coyote Time / Dead Zones:** [ ]
-
----
-
-## 9. AI & Gameplay Logic
-
-- **AI Architecture:** [FSM / behavior tree / utility AI / GOAP / scripted]
-- **Pathfinding:** [A*, navmesh, flow fields]
-- **Perception Model:** [ ]
-- **Procedural Generation (if any):** [algorithm summary, seeding, determinism]
-- **Debug Tooling:** [visualizers, overlays, cheats]
-
----
-
-## 10. Physics & Collision
-
-- **Physics Approach:** [engine physics / custom / kinematic]
-- **Collision Layers:** [ ]
-- **Determinism Requirements:** [ ]
-- **Known Edge Cases:** [tunneling, jitter, stacking]
-
----
-
-## 11. Save System & Persistence
-
-- **Save Format:** [ ]
-- **Versioning & Migration Strategy:** [how old saves keep working after updates]
-- **Corruption Handling:** [backups, checksums, atomic writes]
-- **Save Location:** [ ]
-- **Steam Cloud:** [Enabled / Disabled; file rules]
-
----
-
-## 12. Steamworks Integration
+## 6. Steamworks Integration
+*This section is PLANNED.*
 
 | Feature | Planned | Implemented | Notes |
 |---------|---------|-------------|-------|
@@ -244,9 +142,8 @@ flowchart TD
 
 ---
 
-## 13. Performance
-
-### 13.1 Targets
+## 7. Performance
+### 7.1 Targets
 | Metric | Target | Measured | Hardware |
 |--------|--------|----------|----------|
 | Frame rate | | | |
@@ -255,68 +152,55 @@ flowchart TD
 | Load time | | | |
 | Build size | | | |
 
-### 13.2 Profiling Workflow
+### 7.2 Profiling Workflow
 [Tools used, how often profiled, where results are recorded]
 
-### 13.3 Optimization Log
+### 7.3 Optimization Log
 | Date | Problem | Cause | Fix | Result |
 |------|---------|-------|-----|--------|
 | | | | | |
 
 ---
 
-## 14. Tooling & Build Pipeline
-
-- **Development Environment:** [IDE, extensions, OS]
-- **Build Targets:** [Debug / Development / Release]
-- **Build Automation:** [scripts, CI service, triggers]
-- **Versioning Scheme:** [Semantic Versioning: MAJOR.MINOR.PATCH, plus build number]
-- **Asset Processing:** [import settings, compression, atlas generation]
-- **Custom Tools / Editors:** [level editor, data editor, debug console]
-- **Release Checklist:** [steps from tagged build to Steam upload]
+## 8. Tooling & Build Pipeline
+- **Development Environment:** Visual Studio 2022 for production on Windows 11; Visual Studio Code for documentation on Fedora 45.
+- **Build Targets:** Mostly release
+- **Build Automation:** Jenkins Pipeline as Code
+- **Versioning Scheme:** Mostly matching semantic versioning > MAJOR.MINOR.BUILD
+- **Asset Processing:** *TBD*
+- **Release Checklist:** *TBD*
 
 ---
 
-## 15. Testing & Quality Assurance
+## 9. Testing & Quality Assurance
 
-- **Unit Tests:** [scope, framework, coverage goals]
-- **Integration / Play-mode Tests:** [ ]
-- **Automated Smoke Tests:** [launch, load scene, run N seconds]
-- **Manual Test Plans:** [location]
-- **Playtesting Process:** [ ]
-- **Bug Tracking:** [tool, severity definitions, triage cadence]
-- **Crash Reporting / Logging:** [ ]
-- **Compatibility Matrix:** [OS versions, GPUs, resolutions, Steam Deck]
-
----
-
-## 16. Security & Anti-Tamper
-
-- **Threat Model:** [save editing, memory editing, piracy, cheating (if multiplayer)]
-- **Mitigations Chosen:** [obfuscation, checksums, server authority, none by design]
-- **Steam DRM (optional):** [Used / Not used]
-- **Secrets Management:** [API keys, Steamworks credentials stored outside repo]
-- **Source Protection:** [private repo, access controls, backup strategy]
-- **Documentation Repo Hygiene:** [what must never be committed to the public docs repo]
+- **Unit Tests:** *TBD*
+- **Integration / Play-mode Tests:** *TBD*
+- **Automated Smoke Tests:** *TBD*
+- **Manual Test Plans:** developer-led sessions with players while taking notes
+- **Playtesting Process:** *TBD*
+- **Bug Tracking:** cppcheck for static code analysis
+- **Crash Reporting / Logging:** most likely cppcheck but *more to follow*
+- **Compatibility Matrix:** *TBD*
 
 ---
 
-## 17. Repository & Branching Strategy
+## 10. Repository & Branching Strategy
 
 | Repository | Visibility | Contents |
 |------------|------------|----------|
-| [game-name] (source) | Private | Source code, assets, build scripts |
-| [game-name]-docs | Public | Documentation only (GDD, README, TECH_DESIGN, ASSET_LOG, CHANGELOG) |
+| corebound-protocol (source) | Private | Source code, assets, build scripts |
+| corebound-protocol-docs | Public | Documentation and Media only |
 
-- **Branching Model:** [trunk-based / GitFlow / feature branches]
-- **Commit Message Convention:** [e.g., Conventional Commits]
-- **Tagging & Releases:** [how versions are tagged]
-- **Backups:** [off-site backup of private repo]
-- **Large Files:** [Git LFS / Perforce / other]
+- **Branching Model:** *TBD*
+- **Commit Message Convention:** if a commit is conventional, preface using `CONV` in commit message, but trying to avoid conventional commits unless fine-tuned changes are done.
+- **Tagging & Releases:** MAJOR.MINOR.BUILDNUMBER
+- **Backups:** local
 
 ---
 
-## 18. Technical Risks & Debt
+## 11. Risk Analysis
+*This section is PENDING.*
 
 | Risk / Debt Item | Type | Severity | Impact | Plan |
 |------------------|------|----------|--------|------|
@@ -324,10 +208,7 @@ flowchart TD
 
 ---
 
-## 19. Architecture Decision Records
-
-*Short log of significant technical decisions. One entry per decision; never delete old ones, mark them superseded instead.*
-
+## 12. Architecture Decision Records
 ### ADR-001: OOP Structure - Economy
 - **Date:** 2026-11-29
 - **Status:** Accepted
@@ -339,23 +220,32 @@ flowchart TD
 ### ADR-002: CI / CD Pipeline - Jenkins
 - **Date:** 2026-12-13
 - **Status:** Integrated
-- **Context:** 
-- **Decision:** 
-- **Alternative:** 
+- **Context:** The first minor version - Corebound Protocol v0.1.0 - was nearly ready for a release build without having a proper build schema. Having observed from various software engineering job descriptions that Jenkins is a CI/CD tool that engineers use, I decided to look into what Jenkins is and how it could be implemented into this project.
+- **Decision:** Jenkins uses a self-hosted server for building, testing, and deploying software. The setup appeared simple on the [official Jenkins documentation site](https://www.jenkins.io/doc) and it comes with several plugins that had seamless integration with GitHub. Details of my setup and benefits of using Jenkins can be found in the [Replication Documentation](ReplicationLog.md).
+- **Alternative:** No alternative solutions have been considered at this time.
+- **Consequences:** Managing my own server and build tools that require updates and security patches; in short, enlarging the attack surface for Corebound Protocol. Adding additional complexity for a small solo-dev game. Trading the negatives for the positives listed above.
 
-### ADR-002: [Decision Title]
+### ADR-003: Static Code Analysis & Build Retention
+- **Date:** 2026-12-17
+- **Status:** Amendment to ADR-002
+- **Context:** The Jenkins pipeline had only tested for Linux compatibility after successful integration. Following one of the research papers that I had written for my coursework, I discovered static code analysis as a means to identify potential software vulnerabilities.
+- **Decision:** Installing the `cppcheck` package on the Jenkins server and integrating pipeline stages with command-line support.
+- **Alternatives Considered:** No alternatives were considered.
+- **Consequences:** Initial configuration enabled all error ID types. However, following the first build with a static analysis stage, there were lots of error ID types coded as *missingIncludeSystem*, which is practically irrelevant.
+- **References:** [cppcheck documentation](https://cppcheck.sourceforge.io/manual.pdf) & [static analysis research inspiration](https://ieeexplore.ieee.org/document/10696068)
+
+### ADR-004: Data Ingestion Pipeline
+- **Date:** 2026-12-18
+- **Status:** Proposed
+- **Context:** The intent of Corebound Protocol in the third phrase "Analyze the Outcome" is for the player to see their statistics. I want to incorporate easily viewable statistics through graphs.
+- **Decision:** Utilizing a small internal Elasticsearch, Filebeat, and Kibana instance on each player's system to ingest the data, perform some calculations, and display using a Kibana dashboard / graph. *Question posed: is it possible to draw and view a Kibana dashboard inside of Corebound Protocol's window?*
+- **Alternatives Considered:** Drawing SFML shapes for graphs based on certain calculations.
+- **Consequences:** More to follow.
+
+### ADR-005: [Decision Title]
 - **Date:** YYYY-MM-DD
 - **Status:** Proposed / Accepted / Superseded by ADR-XXX
 - **Context:** [What problem or forces led to this decision?]
 - **Decision:** [What was chosen?]
 - **Alternatives Considered:** [ ]
 - **Consequences:** [Positive and negative results; follow-up work]
-
-
----
-
-## 20. Revision History
-
-| Version | Date | Author | Summary of Changes |
-|---------|------|--------|--------------------|
-| 0.1 | YYYY-MM-DD | [Name] | Initial draft |

@@ -8,9 +8,9 @@
 ![Platform](https://img.shields.io/badge/platform-Steam%20(PC)-blue)
 ![Engine](https://img.shields.io/badge/engine-[Engine%20Name]-lightgrey)
 
-[Steam Page](#) · [Devlog](#) · [Trailer](#) · [Contact](#contact)
+[Steam Page](#) · [Trailer](#) · [Contact](#contact)
 
-![Hero banner or GIF of gameplay](docs/media/banner.png)
+![banner or GIF of gameplay](media/banner.png)
 
 </div>
 
@@ -32,20 +32,20 @@
 - [Development Approach](#development-approach)
 - [Roadmap](#roadmap)
 - [System Requirements](#system-requirements)
-- [Credits & Acknowledgments](#credits-acknowledgments)
-- [License & Copyright](#license-copyright)
+- [Credits & Acknowledgments](#credits--acknowledgments)
+- [License & Copyright](#license--copyright)
 - [Contact](#contact)
 
 ---
 
 ## About the Game
-Corebound Protocol is a roguelite survival game where you must eliminate incoming entities, unlock powerful runic upgrades, and optimize your build across an endless sequence of increasingly difficult runs. Study your performance, refine your strategy, and discover how far your Corebound Protocol can go.
+Corebound Protocol is a roguelite survival game where you must eliminate incoming entities, unlock powerful upgrades, and optimize your build across an endless sequence of increasingly difficult runs. Study your performance, refine your strategy, and discover how far your Corebound Protocol can go.
 
 What sets it apart: **built-in progress tracking.** Every run is recorded locally, so players can chart their progression and performance over time. Everything stays on the player's PC; the game needs no account and collects no telemetry.
 
 - **Genre:** Roguelite | Survival | Clicker
 - **Platform:** Steam (PC)
-- **Players:** Single-player with comparative stats
+- **Players:** Single-player
 - **Developer:** Robert Logan, solo developer
 - **Planned Release:** *TBD*
 - **Price:** *TBD*
@@ -81,11 +81,11 @@ What sets it apart: **built-in progress tracking.** Every run is recorded locall
 | Core Loop | In progress |
 | Maps / Waves / Entities | In progress |
 | Resource / Upgrade Systems | In progress |
-| Local Stats Pipeline | Not started |
+| Local Stats Pipeline | In progress |
 | Steam Integration | Not started |
 
 **Current Milestone:** Production Documentation & Prototyping
-**Last Updated:** 2026-12-2
+**Last Updated:** 2026-12-18
 
 ---
 
@@ -96,11 +96,13 @@ All design and process documentation lives in this repository.
 | Document | Description |
 |----------|-------------|
 | [Analytics](docs/Analytics.md) | The local observability pipeline: what is tracked, how it's stored, and how players see it |
-| [AssetLog](docs/AssetLog.md) | Source and license for every asset |
-| [ChangeLog](docs/ChangeLog.md) | Version history |
+| [Asset Log](docs/AssetLog.md) | Source and license for every asset |
+| [Change Log](docs/ChangeLog.md) | Version history |
 | [Game Design Document](docs/GDD.md) | Game design: loop, systems, entities, maps, resources, scope |
-| [TechnicalDesign](docs/TechnicalDesign.md) | Architecture, stack choices, and engineering decisions (ADRs) |
-| [media/](media/) | Diagrams and supporting material |
+| [Replication Log](docs/ReplicationLog.md) | Supporting details following ADRs, replication steps, and lessons learned |
+| [Technical Design](docs/TechnicalDesign.md) | Architecture, stack choices, and engineering decisions (ADRs) |
+| [Media](media/) | Diagrams and supporting material |
+| [Playtest Notes](playtests/) | Notes and metrics captured during each playtest |
 
 ---
 
@@ -113,7 +115,7 @@ All design and process documentation lives in this repository.
 | Stats Storage | Local embedded database ([TBD: SQLite]); charts drawn in-game with SFML |
 | Art | Kenney Assets (CC0) |
 | Audio | *TBD* |
-| Version Control & CI | Git (private source repository), [CI *TBD*] |
+| Version Control & CI | Git (private source repository), Jenkins Pipeline as Code |
 | Distribution | Steam (Steamworks) |
 
 ---
@@ -124,7 +126,7 @@ All design and process documentation lives in this repository.
 - Data-driven game design (wave and balance data in config, not code)
 - A local observability pipeline: structured events, storage, aggregation, and in-game dashboards
 - Privacy by design: stats never leave the player's PC
-- Testing, *TBD* CI, and versioned releases
+- Testing, Jenkins CI/CD, and versioned releases
 
 ---
 
@@ -151,7 +153,7 @@ All design and process documentation lives in this repository.
 ---
 
 ## System Requirements
-*TBD. Fill in after testing.*
+*TBD. Fill in after system testing.*
 
 **Minimum**
 - **OS:** [ ]
@@ -175,7 +177,7 @@ All design and process documentation lives in this repository.
 - **Art:** Sprites from Kenney (CC0)
 - **Music & Sound:** *TBD*
 - **Special Thanks:** *TBD*
-- **Third-Party Assets and Libraries:** see [AssetLog](docs/AssetLog.md)
+- **Third-Party Assets and Libraries:** see [Asset Log](docs/AssetLog.md)
 
 ---
 
@@ -185,7 +187,7 @@ All design and process documentation lives in this repository.
 
 The game, its source code, and its original assets are proprietary. The documentation in this repository is provided for viewing and reference purposes only and may not be copied, redistributed, or used to create derivative works without written permission.
 
-Third-party components are used under their respective licenses as listed in [AssetLog](docs/AssetLog.md).
+Third-party components are used under their respective licenses as listed in the [Asset Log](docs/AssetLog.md).
 
 ---
 

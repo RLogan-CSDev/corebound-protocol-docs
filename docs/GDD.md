@@ -1,7 +1,7 @@
 # Corebound Protocol — Game Design Document
 
 - **Version:** 0.1
-- **Last Updated:** 2026-12-2
+- **Last Updated:** 2026-12-11
 - **Author:** Robert Logan
 - **Status:** Draft
 

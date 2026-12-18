@@ -1,7 +1,8 @@
 # Corebound Protocol — Analytics Plan
 
 > **Last Updated:** 2026-12-11 | **Owner:** Robert Logan
-> **Status:** Running
+
+> **Status:** In-Progress
 
 *This document defines **what questions need to be answered**, **what data is collected to answer them**, and **how you the data is handled**. It connects playtest and player data to design decisions in the [Game Design Document](GDD.md) and tuning work in the [Change Log](ChangeLog.md). Technical implementation details are in the [Technical Design Document](TechnicalDesign.md).*
 
