@@ -54,6 +54,17 @@
 - **Action(s) Taken:** *see [Change Log](ChangeLog.md) for updates*
 - **Additional Comments:** n/a
 
+### 3.2 Playtest-002
+- [PT-002 Notes](../playtests/test-002.md)
+- **Date:** 2026-12-21
+- **Build:** v0.1.0
+- **Number of Testers:** 1
+- **Tester Profile:** Developer
+- **Focus:** Balancing Efforts following PT-001 changes
+- **Related Question ID:** Q1, Q2
+- **Action(s) Taken:** *see [Change Log](ChangeLog.md) for updates*
+- **Additional Comments:** Corebound Protocol is headed in the right direction. Next steps from here are to fine tune an official prototype in preparation for PT-003 with various tester profiles.
+
 ---
 
 ## 4. Dashboards & Reports

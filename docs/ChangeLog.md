@@ -1,6 +1,6 @@
 # Changelog
 
-All notable changes to **[Game Title]** are documented in this file.
+All notable changes to **Corebound Protocol** are documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html) (`MAJOR.MINOR.PATCH`).
 
@@ -21,7 +21,6 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
   - **Balance** — gameplay tuning
   - **Known Issues** — unresolved problems shipped in this version
 - Dates use ISO format: `YYYY-MM-DD`.
-- Link version headings to tags or comparisons if you host a public repo with tags.
 
 ### Versioning Guide
 
@@ -98,15 +97,3 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 ### Added
 - Project setup and initial documentation (GDD, README, TECH_DESIGN, ASSET_LOG)
 - 
-
----
-
-<!--
-Optional comparison links, if you tag releases in a public repo:
-
-[Unreleased]: https://github.com/USERNAME/REPO/compare/v1.0.0...HEAD
-[1.0.0]: https://github.com/USERNAME/REPO/compare/v0.3.0-beta.1...v1.0.0
-[0.3.0-beta.1]: https://github.com/USERNAME/REPO/compare/v0.2.0-alpha.1...v0.3.0-beta.1
-[0.2.0-alpha.1]: https://github.com/USERNAME/REPO/compare/v0.1.0...v0.2.0-alpha.1
-[0.1.0]: https://github.com/USERNAME/REPO/releases/tag/v0.1.0
--->
