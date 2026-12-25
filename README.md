@@ -6,11 +6,11 @@
 
 ![Status](https://img.shields.io/badge/status-in%20development-orange)
 ![Platform](https://img.shields.io/badge/platform-Steam%20(PC)-blue)
-![Engine](https://img.shields.io/badge/engine-[Engine%20Name]-lightgrey)
+![Engine](https://img.shields.io/badge/engine-SFML%203.1.0-lightgrey)
 
 [Steam Page](#) · [Trailer](#) · [Contact](#contact)
 
-![banner or GIF of gameplay](media/banner.png)
+![Prototype Gameplay](media/CoreboundProtocol_Prototype_gif.gif)
 
 </div>
 
@@ -67,7 +67,7 @@ What sets it apart: **built-in progress tracking.** Every run is recorded locall
 
 | | |
 |---|---|
-| ![Initial Prototype]() | ![Screenshot 2]() |
+| ![Initial Prototype](media/StartMenu_Prototype.png) | ![Screenshot 2]() |
 | ![Screenshot 3]() | ![Screenshot 4]() |
 
 **Trailer:** [link]()
@@ -78,14 +78,14 @@ What sets it apart: **built-in progress tracking.** Every run is recorded locall
 
 | Area | Status |
 |------|--------|
-| Core Loop | In progress |
+| Core Loop | Complete |
 | Maps / Waves / Entities | In progress |
 | Resource / Upgrade Systems | In progress |
 | Local Stats Pipeline | In progress |
 | Steam Integration | Not started |
 
-**Current Milestone:** Production Documentation & Prototyping
-**Last Updated:** 2026-12-18
+**Current Milestone:** Prototype Completed - Vertical Slicing Next
+**Last Updated:** 2026-12-24
 
 ---
 
@@ -142,7 +142,7 @@ All design and process documentation lives in this repository.
 ## Roadmap
 
 - [x] Concept & pre-production documentation
-- [ ] Prototype: core playable loop
+- [x] Prototype: core playable loop
 - [ ] Vertical slice: one map, polished, local stats
 - [ ] Alpha: all systems in
 - [ ] Beta: content complete, telemetry live with consent

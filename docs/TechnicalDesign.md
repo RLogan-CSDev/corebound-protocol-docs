@@ -56,16 +56,17 @@
 
 ## 3. Architecture Overview
 ### 3.1 High-Level Diagram
-*In Progress*
 
 ```mermaid
 flowchart TD
-    Input[Input Layer] --> Game[Game Logic]
+    Input[Input Layer - Left-click] --> Game[Gameplay]
     Game --> State[Game State]
-    State --> Render[Rendering]
-    State --> Audio[Audio]
-    Game --> Data[Data / Content]
-    Game --> Platform[Platform / Steamworks]
+    State --> Playing[Playing]
+    State --> Upgrades[Upgrade System]
+    State --> Finish[End of Run / Statistics]
+    Playing --> Kill[Defeating Entities]
+    Finish --> Log[CSV Logging]
+    Finish --> Optional[Intermittent Jenkins Build]
 ```
 
 ### 3.2 Architectural Style
@@ -86,8 +87,6 @@ Corebound Protocol uses a "Run Statistics Writer" that writes a log in the forma
 ```
 /CoreboundProtocol
   /assets
-  /bin
-  /build
   /docs
   /include
   /licenses
@@ -143,6 +142,7 @@ Jenkinsfile
 ---
 
 ## 7. Performance
+*This section is PLANNED.*
 ### 7.1 Targets
 | Metric | Target | Measured | Hardware |
 |--------|--------|----------|----------|

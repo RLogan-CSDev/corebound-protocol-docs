@@ -23,9 +23,8 @@
 ---
 
 ## 1. Overview
-
 ### 1.1 Elevator Pitch
-Corebound Protocol is a roguelite survival clicker game. Entities bound toward your core in escalating waves where you can click to damage them and/or use automated turrets to help defend your core. Resources earned in each run fuel temporary and permanent upgrades, and every run's stats are added to the lifetime total so you can see your own progression.
+Corebound Protocol is a precision-trainer disguised as a roguelite survival clicker game. Entities bound toward your core in escalating waves where you can click to damage them and/or use automated turrets to help defend your core. Resources earned in each run fuel temporary and permanent upgrades, and every run's stats are added to the lifetime total so you can see your own progression.
 
 ### 1.2 At a Glance
 - **Genre:** Roguelite / Survival / Clicker
@@ -34,7 +33,7 @@ Corebound Protocol is a roguelite survival clicker game. Entities bound toward y
 - **Players:** Single-player
 - **Platform:**	PC (Steam). OS targets: Windows / Linux
 - **Input:** Mouse & Keyboard
-- **Typical Run Length:**	*TBD*
+- **Typical Run Length:** *TBD*
 
 ### 1.3 Design Pillars
 1. **Runs Give Variety** — each run allows a player to choose temporary upgrades using `silver` that align with their unique play-styles.
@@ -53,14 +52,13 @@ Corebound Protocol is a roguelite survival clicker game. Entities bound toward y
 ---
 
 ## 2. Core Gameplay
-
 ### 2.1 Core Loop
 - **Moment-to-Moment:** Click to deal damage to approaching entities. Turrets (proposed) attack automatically.
 - **Per Wave:** Defend against a wave, collect resources, spend silver on temporary upgrades.
 - **Per Run:** Clear every wave of the chosen map and difficulty to win. The run ends in defeat if the core is destroyed.
 - **Between Runs:** Spend gems on permanent upgrades, spend essence to unlock systems and maps, review stats.
 ```
-Click/Turrets → Entities defeated → Silver & gems drop → Upgrade → Tougher wave → ... → Final wave + boss
+Click/Turrets → Entities defeated → Silver, Gems, & Essence drop → Upgrade → Tougher wave → ... → Final wave + Boss
                                                           ↓ (run ends)
                                   Gems → permanent upgrades | Essence → unlocks
 ```
@@ -102,48 +100,57 @@ Automation that attacks approaching entities without player input.
 
 | Name | Behavior |	Speed | Health | Threat | First Appears | Counterplay |
 |------|----------|-------|--------|--------|---------------|-------------|
-| Basic | Normal | 100 | 2 |  |  |  |
+| Grunt | Normal | 100 | 2 |  |  |  |
 | Sprinter | Faster speed and smaller size | 180 | 1 |  |  |  |
 | Tank | Slow speed, more health, large size | 50 | 5 |  |  |  |
-| [Entity 4] | [TBD] |  |  |  |  |  |
-| [Entity 5] | [TBD] |  |  |  |  |  |
-| [Entity 6] | [TBD] |  |  |  |  |  |
-| [Boss] | [TBD: phases, special attacks] |  |  | High | Final wave	|  |
+| Ghost | Spawns invisible but becomes more transparent the closer to the core |  |  |  |  |  |
+| Charm | With each successive click, the movement speed increases |  |  |  |  |  |
+| Nitro | On death, explodes in a radius damaging the core if too close |  |  |  |  |  |
+| Leech | Does not disappear on collision with core; at a steady rate, consumes the core's health pool and sends it to other entities nearby (*proposed on second statement*) |  |  |  |  |  |
+| Blink | Teleports to a random location from the core on each click |  |  |  |  |  |
+| Boss Entities | *TBD* - each boss is an enhanced version of each Entity above |  |  | High | Final wave |  |
 
 *Design test for each entity: does it force the player to do something different (target priority, upgrade choice, turret placement)? If not, it's a reskin.*
 
 ### 3.1 Entity Drop Percentages
 | Name | Resource | Drop Chance | Amount |
 |------|----------|-------------|--------|
-| Basic | Silver | 93% | 1 |
-| Basic | Gems | 1.5% | 1 |
-| Basic | Essence | 0.5% | 1 |
-| Basic | Nothing | 5% | 0 |
-| Fast | Silver | 30% | 1 |
-| Fast | Gems | 15% | 1 |
-| Fast | Essence | 5% | 1 |
-| Fast | Nothing | 50% | 0 |
+| Grunt | Silver | 93% | 1 |
+| Grunt | Gems | 1.5% | 1 |
+| Grunt | Essence | 0.5% | 1 |
+| Grunt | Nothing | 5% | 0 |
+| Sprinter | Silver | 30% | 1 |
+| Sprinter | Gems | 15% | 1 |
+| Sprinter | Essence | 5% | 1 |
+| Sprinter | Nothing | 50% | 0 |
 | Tank | Silver | 40% | 1 |
 | Tank | Gems | 20% | 1 |
 | Tank | Essence | 10% | 1 |
 | Tank | Nothing | 30% | 0 |
-| [Entity 4] | Silver |  |  |
-| [Entity 4] | Gems |  |  |
-| [Entity 4] | Essence |  |  |
-| [Entity 4] | Nothing |  | 0 |
-| [Entity 5] | Silver |  |  |
-| [Entity 5] | Gems |  |  |
-| [Entity 5] | Essence |  |  |
-| [Entity 5] | Nothing |  | 0 |
-| [Entity 6] | Silver |  |  |
-| [Entity 6] | Gems |  |  |
-| [Entity 6] | Essence |  |  |
-| [Entity 6] | Nothing |  | 0 |
+| Ghost | Silver |  |  |
+| Ghost | Gems |  |  |
+| Ghost | Essence |  |  |
+| Ghost | Nothing |  | 0 |
+| Charm | Silver |  |  |
+| Charm | Gems |  |  |
+| Charm | Essence |  |  |
+| Charm | Nothing |  | 0 |
+| Nitro | Silver |  |  |
+| Nitro | Gems |  |  |
+| Nitro | Essence |  |  |
+| Nitro | Nothing |  | 0 |
+| Leech | Silver |  |  |
+| Leech | Gems |  |  |
+| Leech | Essence |  |  |
+| Leech | Nothing |  | 0 |
+| Blink | Silver |  |  |
+| Blink | Gems |  |  |
+| Blink | Essence |  |  |
+| Blink | Nothing |  | 0 |
 
 ---
 
 ## 4. Maps & Waves
-
 ### 4.1 Maps and Difficulties
 **Target:** 10 maps × 3 difficulties = 30 wave sets.
 
@@ -152,6 +159,8 @@ Automation that attacks approaching entities without player input.
 | Map 1 | Available at start | [TBD] |  | Easy / Normal / Hard [TBD names] |
 | Map 2	| [TBD essence cost] |  |  |  |
 | Maps 3–10 |	[TBD] |  |  |  |
+
+*Unlocked using essence. Essence accumulation triggers automatic purchases/unlocks with different maps and difficulty levels.*
 
 ### 4.2 Waves and Difficulty
 Difficulty per map is controlled by waves of oncoming entities.
