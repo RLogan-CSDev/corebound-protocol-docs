@@ -35,7 +35,7 @@
 |----|----------|----------------|------------------------|---------------------|
 | Q1 | Is difficulty appropriate? | Players do not want to spend their time playing boring or frustrating games. | Time, Click Damage, Wave Multiplier, Kills | Balancing changes |
 | Q2 | Is the economy useful? | Resources need to be earned at a rate that makes sense for game progression. | Silver, Gems, Essence | Balancing changes |
-| Q3 | Is the game easily understood? | User comments | UI/UX, general gamestate flow |
+| Q3 | Is the game easily understood? | Players need to be able to understand the game they are playing without it being difficult to understand | User comments | UI/UX, general gamestate flow |
 
 *Questions will be added as they become apparent in design.*
 
