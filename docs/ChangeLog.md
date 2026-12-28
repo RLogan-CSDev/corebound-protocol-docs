@@ -7,10 +7,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 ---
 
 ## How to Use This File
-
-- Add entries under **[Unreleased]** as changes happen; move them under a new version heading at release time.
-- Write for players and reviewers, not just yourself: describe the effect of the change, not the commit.
-- Use these categories (omit any that are empty):
+- Describe the change and its effect.
+- Use these categories:
   - **Added** — new features or content
   - **Changed** — changes to existing behavior
   - **Deprecated** — features planned for removal
@@ -33,7 +31,32 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ---
 
-## [Unreleased]
+## [0.1.0] — 2026-12-28
+*Initial prototype: core loop playable.*
+
+### Added
+- Project setup and initial documentation (GDD, README, TechnicalDesign, AssetLog, Analytics, ReplicationLog)
+- Initial player core health: 25/25
+- Grunt Entity health: 2/2
+- Sprinter Entity health: 1/1
+- Tank Entity health: 5/5
+- Initial click damage: 1 >>> click damage is upgradable >>> 1 click damage hits for 1 HP
+- Player core collision reduces current HP by 1 regardless of entity type
+- Max health upgrade gives +5 to max HP
+- Heal upgrade gives +5 to current HP, no overflow
+- Click damage upgrade requires to purchases to yield +1 added damage point
+- Silver, gems, and essence accumulate over time. Silver is used to buy the aforementioned upgrades. Gems and essence purchases will be added later.
+- Waves become more and more difficult through the entity speed multiplier and entity spawning intervals. These are currently capped at 3 and 0.4, respectively.
+- Main menu contains Start Game, Settings, How To Play, and Exit Game buttons.
+- The How To Play menu describes entity movement towards player core, health and resources management, increasing wave difficulty, and upgrades.
+- The Settings menu contains option to toggle Fullscreen and windowed mode.
+- The Exit Game button closes the game.
+- The Start Game begins the game.
+- The End-of-Run screen shows several types of statistics categorized as "General", "Performance", "Resources", and "Entities".
+
+---
+
+## [0.2.0-alpha.1] — YYYY-MM-DD
 
 ### Added
 - 
@@ -41,19 +64,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 ### Changed
 - 
 
-### Fixed
-- 
-
----
-
-## [1.0.0] — YYYY-MM-DD
-
-*Steam launch release.*
-
-### Added
-- 
-
-### Known Issues
+### Removed
 - 
 
 ---
@@ -77,23 +88,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ---
 
-## [0.2.0-alpha.1] — YYYY-MM-DD
+## [1.0.0] — YYYY-MM-DD
+
+*Steam launch release.*
 
 ### Added
 - 
 
-### Changed
-- 
-
-### Removed
-- 
-
----
-
-## [0.1.0] — YYYY-MM-DD
-
-*Initial prototype: core loop playable.*
-
-### Added
-- Project setup and initial documentation (GDD, README, TECH_DESIGN, ASSET_LOG)
+### Known Issues
 - 

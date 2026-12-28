@@ -39,7 +39,7 @@
 ---
 
 ## About the Game
-Corebound Protocol is a roguelite survival game where you must eliminate incoming entities, unlock powerful upgrades, and optimize your build across an endless sequence of increasingly difficult runs. Study your performance, refine your strategy, and discover how far your Corebound Protocol can go.
+Corebound Protocol is a roguelite survival game where you must eliminate incoming entities, unlock powerful upgrades, and optimize your build across an endless sequence of increasingly difficult runs. Study your performance, train your precision, and refine your strategy to discover how far your Corebound Protocol can go.
 
 What sets it apart: **built-in progress tracking.** Every run is recorded locally, so players can chart their progression and performance over time. Everything stays on the player's PC; the game needs no account and collects no telemetry.
 
@@ -85,7 +85,8 @@ What sets it apart: **built-in progress tracking.** Every run is recorded locall
 | Steam Integration | Not started |
 
 **Current Milestone:** Prototype Completed - Vertical Slicing Next
-**Last Updated:** 2026-12-24
+
+**Last Updated:** 2026-12-28
 
 ---
 

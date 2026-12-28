@@ -1,6 +1,6 @@
 # Corebound Protocol — Technical Design Document
 
-> **Version:** 0.1.0 | **Last Updated:** 2026-12-18 | **Author:** Robert Logan
+> **Version:** 0.1.0 | **Last Updated:** 2026-12-28 | **Author:** Robert Logan
 
 > **Status:** In-Progress
 
@@ -166,7 +166,7 @@ Jenkinsfile
 - **Development Environment:** Visual Studio 2022 for production on Windows 11; Visual Studio Code for documentation on Fedora 45.
 - **Build Targets:** Mostly release
 - **Build Automation:** Jenkins Pipeline as Code
-- **Versioning Scheme:** Mostly matching semantic versioning > MAJOR.MINOR.BUILD
+- **Versioning Scheme:** Matching semantic versioning > MAJOR.MINOR.PATCH
 - **Asset Processing:** *TBD*
 - **Release Checklist:** *TBD*
 
@@ -194,7 +194,7 @@ Jenkinsfile
 
 - **Branching Model:** *TBD*
 - **Commit Message Convention:** if a commit is conventional, preface using `CONV` in commit message, but trying to avoid conventional commits unless fine-tuned changes are done.
-- **Tagging & Releases:** MAJOR.MINOR.BUILDNUMBER
+- **Tagging & Releases:** MAJOR.MINOR.PATCH
 - **Backups:** local
 
 ---

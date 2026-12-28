@@ -1,7 +1,7 @@
 # Corebound Protocol — Game Design Document
 
 - **Version:** 0.1
-- **Last Updated:** 2026-12-11
+- **Last Updated:** 2026-12-28
 - **Author:** Robert Logan
 - **Status:** Draft
 
@@ -44,8 +44,8 @@ Corebound Protocol is a precision-trainer disguised as a roguelite survival clic
 **Your progress, made visible.** Every run is recorded on the player's own PC and shown through stats, history, and trend charts. No account, no internet connection, and no data leaves the machine. See [Analytics](Analytics.md).
 
 ### 1.5 Comparable Titles
-| Title | What We Take From It | How We Differ |
-|-------|----------------------|---------------|
+| Title | What I Take From It | How I Differ |
+|-------|---------------------|--------------|
 | [Game A] | | |
 | [Game B] | | |
 
@@ -66,16 +66,16 @@ Click/Turrets → Entities defeated → Silver, Gems, & Essence drop → Upgrade
 ### 2.2 Win / Lose
 - **Win a Run:** Clear all waves scheduled for the selected difficulty on the selected map. The final wave includes a boss entity.
 - **Lose a Run:** Core health reaches zero.
-- **Consequence of Losing:** Keep gems and essence earned. Silver and temporary upgrades reset. [TBD: confirm]
-- **Consequence of Winning:** [TBD: bonus essence, first-clear rewards, next difficulty unlocks]
+- **Consequence of Losing:** Keep gems and essence earned. Silver and temporary upgrades reset. *[TBD: confirm]*
+- **Consequence of Winning:** *[TBD: bonus essence, first-clear rewards, next difficulty unlocks]*
 
 ### 2.3 Controls
 | Action | Mouse/Keyboard | Controller | Notes |
 |--------|----------------|------------|-------|
 | Primary click (damage) | Left click |	[TBD] | |
-| Upgrade 1 | Q | [TBD] |  |
-| Upgrade 2 | W | [TBD] |  |
-| Upgrade 3 | E | [TBD] |  |
+| Temp Upgrade 1 | Q | [TBD] |  |
+| Temp Upgrade 2 | W | [TBD] |  |
+| Temp Upgrade 3 | E | [TBD] |  |
 | Skip Upgrades | R | [TBD] |  |
 | Secondary / ability | [TBD] |	[TBD]	| |
 | Open upgrade panel | [TBD] | [TBD] | |
@@ -184,11 +184,13 @@ Difficulty per map is controlled by waves of oncoming entities.
 | Essence |	Unlocks systems and maps | Yes | [TBD: end-of-run reward, milestones] |	Unlocking systems and maps |
 
 ### 5.1 Upgrades
-| Name | Type (Temp/Perm) |	Effect | Cost |	Max Level	| Notes |
-|------|------------------|--------|------|-----------|-------|
-| Click Damage | Temp | +1 Click Damage | 15 Silver | N/A | *Following PT-001, too strong* |
-| Heal | Temp | +5 to current health (no overflow) | 5 Silver | N/A | *Following PT-001, pointless upgrade* |
-| Max Health | Temp | +5 Max Health | 10 Silver | N/A | *Following PT-001, pointless upgrade* |
+| Name | Type (Temp/Perm) |	Effect | Cost |	Cost Increase | Max Level | Notes |
+|------|------------------|--------|------|---------------|-----------|-------|
+| Click Damage | Temp | +1 Click Damage | 8 Silver | 6 | 5 | Uses a purchase progression system (2 purchases yields effect) |
+| Heal | Temp | +5 to current health (no overflow) | 3 Silver | 2 | N/A | *Following PT-001, pointless upgrade* |
+| Max Health | Temp | +5 Max Health | 6 Silver | 4 | N/A | *Following PT-001, pointless upgrade* |
+
+**Upgrades have incremental costs with each purchase.**
 
 ### 5.2 Unlockable Systems and Maps
 | Unlock | Cost (Essence) | Effect | Order |
