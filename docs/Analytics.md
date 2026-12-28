@@ -35,6 +35,7 @@
 |----|----------|----------------|------------------------|---------------------|
 | Q1 | Is difficulty appropriate? | Players do not want to spend their time playing boring or frustrating games. | Time, Click Damage, Wave Multiplier, Kills | Balancing changes |
 | Q2 | Is the economy useful? | Resources need to be earned at a rate that makes sense for game progression. | Silver, Gems, Essence | Balancing changes |
+| Q3 | Is the game easily understood? | User comments | UI/UX, general gamestate flow |
 
 *Questions will be added as they become apparent in design.*
 
@@ -51,7 +52,7 @@
 - **Tester Profile:** Developer
 - **Focus:** Initial Playtest / Balancing Efforts
 - **Related Question ID:** Q1
-- **Action(s) Taken:** *see [Change Log](ChangeLog.md) for updates*
+- **Action(s) Taken:** Fixed immediate bugs and added features for UI/UX.
 - **Additional Comments:** n/a
 
 ### 3.2 Playtest-002
@@ -62,8 +63,19 @@
 - **Tester Profile:** Developer
 - **Focus:** Balancing Efforts following PT-001 changes
 - **Related Question ID:** Q1, Q2
-- **Action(s) Taken:** *see [Change Log](ChangeLog.md) for updates*
+- **Action(s) Taken:** Fixed immediate bugs and added features for UI/UX.
 - **Additional Comments:** Corebound Protocol is headed in the right direction. Next steps from here are to fine tune an official prototype in preparation for PT-003 with various tester profiles.
+
+### 3.3 Playtest-003
+- [PT-003 Notes](../playtests/test-003.md)
+- **Date:** 2026-12-24 & 2026-12-26
+- **Build:** v0.1.0
+- **Number of Testers:** 6
+- **Tester Profiles:** PC gamers and non-PC gamers mixed
+- **Focus:** Answering 3 requirements: (1) *How are the entity interactions?* (2) *How do the current controls feel?* (3) *How easily understood is the current UI/UX implementation?*
+- **Related Question ID:** Q1, Q2, Q3
+- **Action(s) Taken:** *see [Change Log](ChangeLog.md) for official v0.1.0 release notes.*
+- **Additional Comments:** Corebound Protocol is officially completed for a v0.1.0 release. Each tester profile provided genuine feedback that will help drive future progress of the game. The prototype is finished with the next step being a vertical slice of the game with *(planned)* all entity types added, one singular map with all 3 difficulty levels, saving user progression, and giving purpose to gems.
 
 ---
 
@@ -73,7 +85,7 @@
 ### 4.1 Report-001
 [Dashboard Image](!image)
 - **Report Title:** 
-- **Tool:** Prometheus & Grafana
+- **Tool:** Prometheus & Grafana *(planned)*
 - **Metric Measured:**
 
 ---
@@ -83,7 +95,9 @@
 
 | Date | Data Metric | Decision | Result After Change |
 |------|-------------|----------|---------------------|
-|  |  |  |  |
+| 2026-12-22 | Click Damage | Made click damage a progressive upgrade using modulus operator | Player now must spend silver two times to get the click damage point |
+| 2026-12-22 | Speed Multiplier & Spawn Interval | Increase difficulty on successive waves to allow for player to naturally be defeated | Player is naturally defeated but yields aching hand/wrist from continuous clicking |
+| 2026-12-23 | Entity Count | Entity spawning equation updated | Entity spawning intensity is decreased for player hand/wrist health |
 
 ---
 
