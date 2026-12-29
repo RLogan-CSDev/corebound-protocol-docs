@@ -75,18 +75,17 @@ What sets it apart: **built-in progress tracking.** Every run is recorded locall
 ---
 
 ## Project Status
+> **Current Milestone:** Vertical Slicing
 
-| Area | Status |
-|------|--------|
-| Core Loop | Complete |
-| Maps / Waves / Entities | In progress |
-| Resource / Upgrade Systems | In progress |
-| Local Stats Pipeline | In progress |
-| Steam Integration | Not started |
+> **Last Updated:** 2026-12-29
 
-**Current Milestone:** Prototype Completed - Vertical Slicing Next
-
-**Last Updated:** 2026-12-28
+- **Current Version:** v0.1.0
+- **Status:** Prototype Released
+- **Supported Platforms:** Windows 11 (x64), Fedora Linux (x86_64)
+- **Next Milestone:** v0.2.XX
+- **Summary:** Corebound Protocol v0.1.0 represents the project's first completed, tested, and packaged gameplay prototype. The prototype has been successfully compiled and distributed for both Windows and Fedora Linux. The source code and executable builds are archived through a versioned GitHub Release in the project's private development repository. 
+- **Projection:** Development will now continue toward v0.2.XX where major implementations include - but is not limited to - all entities added, one map with 3 varying difficulty levels, allowing user progess to be saved, and giving a purpose to gems resource
+- View **[Change Log v0.1.0](docs/ChangeLog.md)** for more details regarding gameplay features.
 
 ---
 

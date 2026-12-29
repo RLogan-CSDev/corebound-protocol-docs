@@ -31,11 +31,24 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ---
 
-## [0.1.0] — 2026-12-28
+## v0.1.0
 *Initial prototype: core loop playable.*
+
+> Released: 2026-12-28
 
 ### Added
 - Project setup and initial documentation (GDD, README, TechnicalDesign, AssetLog, Analytics, ReplicationLog)
+- Core gameplay loop.
+- Grunt, Sprinter, and Tank entity types.
+- Progressive wave difficulty.
+- Click-based combat system.
+- Silver-based upgrade system.
+- Main menu and settings.
+- How to Play interface.
+- Pause functionality.
+- End-of-run performance statistics.
+- Debug functionality.
+- Optional CSV analytics export.
 - Initial player core health: 25/25
 - Grunt Entity health: 2/2
 - Sprinter Entity health: 1/1
